@@ -4,7 +4,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 
 - Edit the HTML template, styles, ML engine, and browser UI in `src/`.
 - Run `node build.mjs` from the repository root to regenerate the standalone HTML.
-- Open `atelier-atlas.html` in a browser to verify the scenarios and benchmark.
+- Run `node serve.mjs` to serve the app on loopback and verify photo inference, scenarios, and the benchmark in Chrome.
 - Keep model fitting, adaptation, and evaluation data separate. See `README.md` for the protocol.
 
 ## Maintaining this file

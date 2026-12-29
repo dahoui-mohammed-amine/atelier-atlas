@@ -4,7 +4,7 @@ Prototype PFE pour le tri des demandes dans un atelier de réparation et de rée
 
 ## Lancer la démo
 
-Ouvrir `atelier-atlas.html` dans Chrome. Le parcours **Mes photos** traite les fichiers dans le navigateur. Prévoir une connexion au premier lancement pour télécharger Transformers.js et les poids du modèle choisi.
+Depuis le dossier Atelier Atlas, lancer `node serve.mjs` puis ouvrir [localhost sur le port 8765](http://localhost:8765) dans Chrome. Le serveur écoute uniquement sur cet appareil et sert l’application. Pour un autre port, lancer par exemple `node serve.mjs 8766`. Le parcours **Mes photos** exécute les modèles dans le navigateur. Prévoir une connexion au premier lancement pour télécharger Transformers.js et les poids du modèle choisi.
 
 1. Pour une photo d’objets, cliquer sur **Choisir une photo**, puis **Détecter les objets**. Les boîtes, catégories et scores s’affichent sur l’image et dans la liste.
 2. Pour un manuscrit, cadrer une seule ligne et cliquer sur **Choisir un manuscrit**, puis **Lire la ligne**. Corriger la transcription au besoin. **Orienter cette demande** utilise le texte corrigé pour proposer une filière et retrouver des demandes proches.
@@ -12,7 +12,7 @@ Ouvrir `atelier-atlas.html` dans Chrome. Le parcours **Mes photos** traite les f
 
 ## Démo guidée hors ligne
 
-Les modèles légers, les exemples et le benchmark fonctionnent hors ligne.
+Les modèles légers, les exemples et le benchmark fonctionnent hors ligne. On peut aussi ouvrir directement `atelier-atlas.html` pour cette démo guidée.
 
 1. Choisir un dossier pour voir les objets détectés, le numéro lu et la filière proposée.
 2. Essayer **Fixation à réparer**. Le modèle initial signale le distracteur rectangulaire comme une bouilloire. Examiner aussi **Objet à donner**, où une bouilloire peut être manquée avec le modèle initial.
