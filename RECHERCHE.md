@@ -21,3 +21,8 @@ Atlas ML explore l'accueil dans un atelier de réparation et de réemploi. Une i
 - **Adaptation.** Si un modèle est affiné, comparer ses versions avant et après sur le même test, avec les mêmes métriques. Garder les variantes d'une scène ou d'une fiche dans la même partition. Ajuster les transformations et les paramètres sur l'entraînement et la validation. [Guide scikit-learn sur les fuites de données](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)
 
 Le benchmark sur données synthétiques mesure le comportement des pipelines sur les cas définis par la démo. Les résultats doivent être requalifiés avec des photos et des fiches représentatives avant toute extrapolation terrain.
+
+## Modèles du parcours photo
+
+- YOLOS-tiny, sous licence Apache 2.0, fournit des boîtes et des catégories COCO sur les photos importées. Les poids ONNX sont chargés au premier usage. [Fiche du modèle](https://huggingface.co/Xenova/yolos-tiny)
+- TrOCR small handwritten, sous licence MIT sur le dépôt de poids ONNX, transcrit une ligne manuscrite. Le modèle source indique un entraînement sur IAM, un corpus de manuscrits en anglais. [Poids ONNX](https://huggingface.co/Xenova/trocr-small-handwritten) · [Modèle source et données d’entraînement](https://huggingface.co/microsoft/trocr-small-handwritten)

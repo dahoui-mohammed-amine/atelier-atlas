@@ -16,13 +16,26 @@
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vision{grid-column:1/-1}.scene canvas{max-height:260px;object-fit:contain}}
 @media(max-width:580px){.shell{width:calc(100% - 32px)}.topbar{min-height:57px}.brand{font-size:17px;gap:6px}nav{gap:10px;font-size:11px}.mark{width:26px;height:26px;font-size:17px}.hero{padding:42px 0}.hero h1{font-size:clamp(43px,12vw,65px)}.hero p{font-size:16px}.grid,.method-grid,.bench-details{grid-template-columns:1fr}.vision{grid-column:auto}.work,.lab,.method{padding-bottom:31px}th,td{padding:9px}footer .shell{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.photo-intro{color:var(--muted);font-size:15px;line-height:1.5;max-width:680px;margin:0 0 16px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.photo-grid .panel{padding:17px}.photo-grid .panel-head{margin-bottom:5px}
+.photo-grid .hint{margin:0 0 12px;line-height:1.5}.photo-grid .status:empty{display:none}
+.upload-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.upload-button{position:relative;border:1px dashed #82a492;border-radius:9px;min-height:42px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;color:#14563e}
+.upload-button:hover{background:#edf5ee}.upload-button input{position:absolute;inset:0;cursor:pointer;width:100%;opacity:0}
+.upload-preview{display:grid;place-items:center;overflow:hidden;background:#edf2ec;border-radius:8px;margin:10px 0 12px}
+.upload-preview canvas{display:block;max-width:100%;max-height:330px;object-fit:contain;height:auto}
+.real-objects{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.photo-route{display:block;font-weight:700;color:#136147;font-size:13px;margin-top:8px}
+@media(max-width:640px){.photo-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
   <div class="shell topbar">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">✳</span> Atelier Atlas</a>
-    <nav aria-label="Navigation"><a href="#atelier">Atelier</a><a href="#mesures">Benchmark</a><a href="#methode">Méthode</a></nav>
+    <nav aria-label="Navigation"><a href="#photos">Mes photos</a><a href="#atelier">Démo</a><a href="#mesures">Benchmark</a></nav>
   </div>
 </header>
 <main id="top">
@@ -30,11 +43,45 @@
     <div class="eyebrow">LABORATOIRE ML · PROTOTYPE PFE</div>
     <h1>Une seconde vie<br>pour les objets<span>.</span></h1>
     <p>Analyse une demande de réparation ou de don. Détecte les objets, lis le numéro manuscrit et oriente la demande vers le bon atelier.</p>
-    <a class="primary" href="#atelier">Essayer le pipeline <span aria-hidden="true">↘</span></a>
+    <a class="primary" href="#photos">Importer mes photos <span aria-hidden="true">↘</span></a>
+  </section>
+  <section class="shell work" id="photos">
+    <div class="section-title"><div><div class="eyebrow">ANALYSE DE PHOTOS</div><h2>Mes photos</h2></div></div>
+    <p class="photo-intro">Choisis une photo ou une ligne manuscrite. Une connexion est nécessaire au premier chargement des modèles. L’analyse s’effectue sur cet appareil.</p>
+    <div class="photo-grid">
+      <article class="panel">
+        <div class="panel-head"><h3>Détecter les objets</h3></div>
+        <p class="hint">Prends une photo nette contenant des objets du quotidien. Le détecteur couvre les catégories COCO.</p>
+        <div id="real-photo-preview" class="upload-preview" hidden></div>
+        <div class="upload-actions">
+          <label class="upload-button">Choisir une photo<input id="real-photo" type="file" accept="image/*"></label>
+          <button class="primary compact" id="real-detect" disabled>Détecter les objets</button>
+        </div>
+        <p id="real-photo-status" class="status" role="status"></p>
+        <ul id="real-objects" class="real-objects" aria-label="Objets détectés"></ul>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Lire une ligne manuscrite</h3></div>
+        <p class="hint">Cadre une seule ligne sur fond clair. Vérifie la transcription avant de l’utiliser.</p>
+        <div id="real-note-preview" class="upload-preview" hidden></div>
+        <div class="upload-actions">
+          <label class="upload-button">Choisir un manuscrit<input id="real-note" type="file" accept="image/*"></label>
+          <button class="primary compact" id="real-read" disabled>Lire la ligne</button>
+        </div>
+        <p id="real-note-status" class="status" role="status"></p>
+        <div id="real-transcript-wrap" hidden>
+          <label class="small" for="real-transcript">Transcription modifiable</label>
+          <textarea id="real-transcript" rows="2" maxlength="500"></textarea>
+          <button class="secondary" id="route-transcript">Orienter cette demande</button>
+          <output class="photo-route" id="real-route" aria-live="polite"></output>
+          <ol id="real-neighbors" class="neighbors"></ol>
+        </div>
+      </article>
+    </div>
   </section>
   <section class="shell work" id="atelier">
     <div class="section-title">
-      <div><div class="eyebrow">EXPÉRIMENTATION</div><h2>Atelier de tri</h2></div>
+      <div><div class="eyebrow">EXPÉRIMENTATION · DONNÉES SYNTHÉTIQUES</div><h2>Démo guidée</h2></div>
       <div class="mode"><span class="dot"></span><span id="model">Initialisation…</span></div>
     </div>
     <div class="work-controls">
@@ -91,10 +138,10 @@
       <div><h3>OCR</h3><p>Le moteur isole des chiffres sombres et apprend à reconnaître leur forme. Les tickets de mesure sont générés à partir de tracés simulés.</p></div>
       <div><h3>NLP</h3><p>Un classifieur propose une filière. Des vecteurs lexicaux de mots et trigrammes permettent de rechercher les demandes proches par similarité cosinus.</p></div>
     </div>
-    <p class="limits">Les images de test sont synthétiques et les descriptions sont fictives. Les scores mesurent le comportement sur ce corpus. Les photos et écritures libres servent à explorer les limites. Les entrées restent dans le navigateur.</p>
+    <p class="limits">Le benchmark concerne les modèles légers de la démo guidée. Le parcours photo utilise YOLOS-tiny et TrOCR avec des poids préentraînés. TrOCR lit une ligne et a été entraîné sur de l’écriture anglaise. Le français et la darija restent à évaluer.</p>
   </section>
 </main>
-<footer><div class="shell"><strong>Atelier Atlas</strong><span>Prototype PFE · Exécution locale</span></div></footer>
+<footer><div class="shell"><strong>Atelier Atlas</strong><span>Prototype PFE · Inférence dans le navigateur</span></div></footer>
 <script>"use strict";
 
 const objects = ["Lampe", "Casque", "Bouilloire", "Autre"];
@@ -609,13 +656,13 @@ function annotated(source,predictions,ocr=false) {
   const c=result.getContext("2d");
   c.drawImage(source,0,0);
   for (const box of predictions) {
-    const color=ocr?"#167452":palette[box.label];
+    const color=ocr?"#167452":palette[box.label%palette.length];
     c.strokeStyle=color;
     c.lineWidth=ocr?1.5:2;
     c.strokeRect(box.x-2,box.y-2,box.w+4,box.h+4);
     if (ocr) continue;
     c.font="bold 15px system-ui";
-    const label=`${objects[box.label]} ${Math.round(box.confidence*100)}%`;
+    const label=`${box.name || objects[box.label]} ${Math.round(box.confidence*100)}%`;
     const size=c.measureText(label).width+12;
     const x=Math.max(0,Math.min(box.x-2,source.width-size));
     const y=Math.max(0,box.y-23);
@@ -691,23 +738,9 @@ async function upload(event,isNote) {
   if (!file) return;
   const loadId=isNote ? ++ticketLoad : ++photoLoad;
   const isCurrent=()=>loadId===(isNote ? ticketLoad : photoLoad);
-  if (file.size>15*1024*1024 || !file.type.startsWith("image/")) {
-    get("status").textContent="Choisis une image de 15 Mo maximum.";
-    return;
-  }
-  const url=URL.createObjectURL(file);
   try {
-    const img=new Image();
-    img.src=url;
-    await img.decode();
+    const image=await readImageFile(file,640,420,isNote);
     if (!isCurrent()) return;
-    const scale=Math.min(1,640/img.naturalWidth,420/img.naturalHeight);
-    const image=canvas(Math.max(1,Math.round(img.naturalWidth*scale)),Math.max(1,Math.round(img.naturalHeight*scale)));
-    const c=image.getContext("2d");
-    if (isNote) {
-      c.fillStyle="#fff"; c.fillRect(0,0,image.width,image.height);
-    }
-    c.drawImage(img,0,0,image.width,image.height);
     if (isNote) {
       currentNote=image;
       drawn=false;
@@ -719,8 +752,30 @@ async function upload(event,isNote) {
       get("scene-source").textContent="Image chargée";
     }
     analyze();
+  } catch (error) {
+    if (isCurrent()) get("status").textContent=error.message;
+  }
+}
+
+async function readImageFile(file,maxWidth,maxHeight,whiteBackground) {
+  if (file.size>15*1024*1024 || !file.type.startsWith("image/")) {
+    throw new Error("Choisis une image de 15 Mo maximum.");
+  }
+  const url=URL.createObjectURL(file);
+  try {
+    const img=new Image();
+    img.src=url;
+    await img.decode();
+    const scale=Math.min(1,maxWidth/img.naturalWidth,maxHeight/img.naturalHeight);
+    const image=canvas(Math.max(1,Math.round(img.naturalWidth*scale)),Math.max(1,Math.round(img.naturalHeight*scale)));
+    const c=image.getContext("2d");
+    if (whiteBackground) {
+      c.fillStyle="#fff"; c.fillRect(0,0,image.width,image.height);
+    }
+    c.drawImage(img,0,0,image.width,image.height);
+    return image;
   } catch {
-    if (isCurrent()) get("status").textContent="Cette image ne peut pas être ouverte dans le navigateur.";
+    throw new Error("Cette image ne peut pas être ouverte. Essaie un fichier JPEG ou PNG.");
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -831,6 +886,173 @@ setTimeout(()=>{
     console.error(error);
   }
 },30);
+</script>
+<script>"use strict";
+
+const transformersUrl="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+const runtimeModels=new Map();
+let runtime;
+
+async function loadRuntimeModel(task,id,progress) {
+  if (!runtime) {
+    runtime=import(transformersUrl).then(module=>{
+      module.env.allowLocalModels=false;
+      module.env.backends.onnx.wasm.numThreads=1;
+      return module;
+    }).catch(error=>{
+      runtime=undefined;
+      throw error;
+    });
+  }
+  const {pipeline,RawImage}=await runtime;
+  if (!runtimeModels.has(id)) {
+    const model=pipeline(task,id,{
+      device:"wasm",dtype:"q8",progress_callback:progress,
+    }).catch(error=>{
+      runtimeModels.delete(id);
+      throw error;
+    });
+    runtimeModels.set(id,model);
+  }
+  return {runner:await runtimeModels.get(id),RawImage};
+}
+
+function photoWorkflow({type,button,task,model,loading,run,clear}) {
+  const input=get("real-"+type);
+  const preview=get("real-"+type+"-preview");
+  const status=get("real-"+type+"-status");
+  const submit=get(button);
+  let selected;
+  let revision=0;
+  let running=false;
+
+  function updateButton() {
+    submit.disabled=!selected || running;
+  }
+
+  input.addEventListener("change",async ()=>{
+    const file=input.files[0];
+    if (!file) return;
+    const version=++revision;
+    selected=undefined;
+    preview.replaceChildren();
+    preview.hidden=true;
+    clear();
+    updateButton();
+    status.textContent="Ouverture de l’image…";
+    try {
+      const image=await readImageFile(file,1280,1280,true);
+      if (revision!==version) return;
+      selected=image;
+      preview.replaceChildren(image);
+      preview.hidden=false;
+      status.textContent="Image prête.";
+    } catch (error) {
+      if (revision===version) status.textContent=error.message;
+    } finally {
+      updateButton();
+    }
+  });
+
+  submit.addEventListener("click",async ()=>{
+    if (!selected || running) return;
+    const version=revision;
+    const image=selected;
+    const tell=message=>{if (version===revision) status.textContent=message;};
+    running=true;
+    updateButton();
+    clear();
+    preview.replaceChildren(image);
+    tell(loading);
+    try {
+      const {runner,RawImage}=await loadRuntimeModel(task,model,data=>{
+        if (data.status==="progress" && data.file?.endsWith(".onnx") && Number.isFinite(data.progress)) {
+          tell(`${loading} ${Math.round(data.progress)} % du fichier de poids.`);
+        }
+      });
+      if (version!==revision) return;
+      tell("Analyse de l’image…");
+      const result=await run(runner,RawImage.fromCanvas(image));
+      if (version!==revision) return;
+      tell(result.message);
+      result.render(preview,image);
+    } catch (error) {
+      tell("Analyse impossible. Vérifie la connexion, puis réessaie dans Chrome.");
+      console.error(error);
+    } finally {
+      running=false;
+      updateButton();
+    }
+  });
+}
+
+photoWorkflow({
+  type:"photo",button:"real-detect",task:"object-detection",model:"Xenova/yolos-tiny",
+  loading:"Chargement du détecteur YOLOS…",
+  clear:()=>get("real-objects").replaceChildren(),
+  async run(runner,image) {
+    const detected=await runner(image,{threshold:.5,percentage:false});
+    const candidates=detected.map(({score,label,box},index)=>({
+      x:box.xmin,y:box.ymin,w:box.xmax-box.xmin,h:box.ymax-box.ymin,
+      label:index,name:label,confidence:score,
+    })).sort((a,b)=>b.confidence-a.confidence);
+    const boxes=[];
+    for (const candidate of candidates) {
+      const overlap=boxes.some(box=>box.name===candidate.name && iou(box,candidate)>.5);
+      if (!overlap) boxes.push(candidate);
+    }
+    return {
+      message:boxes.length ? `${boxes.length} objet(s) détecté(s) · YOLOS-tiny.` : "Aucun objet reconnu au seuil de 50 %.",
+      render(preview,source) {
+        preview.replaceChildren(annotated(source,boxes));
+        get("real-objects").replaceChildren(...boxes.map(box=>make("li",`${box.name} · ${pct(box.confidence)}`,"pill")));
+      },
+    };
+  },
+});
+
+photoWorkflow({
+  type:"note",button:"real-read",task:"image-to-text",model:"Xenova/trocr-small-handwritten",
+  loading:"Chargement de TrOCR (plus de 40 Mo)…",
+  clear() {
+    get("real-transcript-wrap").hidden=true;
+    get("real-transcript").value="";
+    clearPhotoRoute();
+  },
+  async run(runner,image) {
+    const result=await runner(image,{max_new_tokens:48});
+    const transcript=result[0]?.generated_text?.trim() || "";
+    return {
+      message:transcript ? "Ligne transcrite · TrOCR." : "Aucun texte lu. Essaie un cadrage plus serré.",
+      render() {
+        get("real-transcript").value=transcript;
+        get("real-transcript-wrap").hidden=!transcript;
+      },
+    };
+  },
+});
+
+function clearPhotoRoute() {
+  get("real-route").textContent="";
+  get("real-neighbors").replaceChildren();
+}
+
+get("real-transcript").addEventListener("input",clearPhotoRoute);
+get("route-transcript").addEventListener("click",()=>{
+  const text=get("real-transcript").value.trim();
+  const vector=embed(text);
+  if (!active || !vector.some(Boolean)) {
+    get("real-route").textContent="Ajoute une description de la demande pour proposer une filière.";
+    return;
+  }
+  const suggested=classify(active.text,vector);
+  get("real-route").textContent=`Orientation proposée · ${routes[suggested.label]} · ${pct(suggested.confidence)}`;
+  get("real-neighbors").replaceChildren(...retrieve(text).map(({item,score})=>{
+    const row=make("li",item+" ");
+    row.append(make("strong",score.toFixed(2).replace(".",",")));
+    return row;
+  }));
+});
 </script>
 </body>
 </html>

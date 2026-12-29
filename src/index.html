@@ -11,7 +11,7 @@
 <header>
   <div class="shell topbar">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">✳</span> Atelier Atlas</a>
-    <nav aria-label="Navigation"><a href="#atelier">Atelier</a><a href="#mesures">Benchmark</a><a href="#methode">Méthode</a></nav>
+    <nav aria-label="Navigation"><a href="#photos">Mes photos</a><a href="#atelier">Démo</a><a href="#mesures">Benchmark</a></nav>
   </div>
 </header>
 <main id="top">
@@ -19,11 +19,45 @@
     <div class="eyebrow">LABORATOIRE ML · PROTOTYPE PFE</div>
     <h1>Une seconde vie<br>pour les objets<span>.</span></h1>
     <p>Analyse une demande de réparation ou de don. Détecte les objets, lis le numéro manuscrit et oriente la demande vers le bon atelier.</p>
-    <a class="primary" href="#atelier">Essayer le pipeline <span aria-hidden="true">↘</span></a>
+    <a class="primary" href="#photos">Importer mes photos <span aria-hidden="true">↘</span></a>
+  </section>
+  <section class="shell work" id="photos">
+    <div class="section-title"><div><div class="eyebrow">ANALYSE DE PHOTOS</div><h2>Mes photos</h2></div></div>
+    <p class="photo-intro">Choisis une photo ou une ligne manuscrite. Une connexion est nécessaire au premier chargement des modèles. L’analyse s’effectue sur cet appareil.</p>
+    <div class="photo-grid">
+      <article class="panel">
+        <div class="panel-head"><h3>Détecter les objets</h3></div>
+        <p class="hint">Prends une photo nette contenant des objets du quotidien. Le détecteur couvre les catégories COCO.</p>
+        <div id="real-photo-preview" class="upload-preview" hidden></div>
+        <div class="upload-actions">
+          <label class="upload-button">Choisir une photo<input id="real-photo" type="file" accept="image/*"></label>
+          <button class="primary compact" id="real-detect" disabled>Détecter les objets</button>
+        </div>
+        <p id="real-photo-status" class="status" role="status"></p>
+        <ul id="real-objects" class="real-objects" aria-label="Objets détectés"></ul>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Lire une ligne manuscrite</h3></div>
+        <p class="hint">Cadre une seule ligne sur fond clair. Vérifie la transcription avant de l’utiliser.</p>
+        <div id="real-note-preview" class="upload-preview" hidden></div>
+        <div class="upload-actions">
+          <label class="upload-button">Choisir un manuscrit<input id="real-note" type="file" accept="image/*"></label>
+          <button class="primary compact" id="real-read" disabled>Lire la ligne</button>
+        </div>
+        <p id="real-note-status" class="status" role="status"></p>
+        <div id="real-transcript-wrap" hidden>
+          <label class="small" for="real-transcript">Transcription modifiable</label>
+          <textarea id="real-transcript" rows="2" maxlength="500"></textarea>
+          <button class="secondary" id="route-transcript">Orienter cette demande</button>
+          <output class="photo-route" id="real-route" aria-live="polite"></output>
+          <ol id="real-neighbors" class="neighbors"></ol>
+        </div>
+      </article>
+    </div>
   </section>
   <section class="shell work" id="atelier">
     <div class="section-title">
-      <div><div class="eyebrow">EXPÉRIMENTATION</div><h2>Atelier de tri</h2></div>
+      <div><div class="eyebrow">EXPÉRIMENTATION · DONNÉES SYNTHÉTIQUES</div><h2>Démo guidée</h2></div>
       <div class="mode"><span class="dot"></span><span id="model">Initialisation…</span></div>
     </div>
     <div class="work-controls">
@@ -80,11 +114,12 @@
       <div><h3>OCR</h3><p>Le moteur isole des chiffres sombres et apprend à reconnaître leur forme. Les tickets de mesure sont générés à partir de tracés simulés.</p></div>
       <div><h3>NLP</h3><p>Un classifieur propose une filière. Des vecteurs lexicaux de mots et trigrammes permettent de rechercher les demandes proches par similarité cosinus.</p></div>
     </div>
-    <p class="limits">Les images de test sont synthétiques et les descriptions sont fictives. Les scores mesurent le comportement sur ce corpus. Les photos et écritures libres servent à explorer les limites. Les entrées restent dans le navigateur.</p>
+    <p class="limits">Le benchmark concerne les modèles légers de la démo guidée. Le parcours photo utilise YOLOS-tiny et TrOCR avec des poids préentraînés. TrOCR lit une ligne et a été entraîné sur de l’écriture anglaise. Le français et la darija restent à évaluer.</p>
   </section>
 </main>
-<footer><div class="shell"><strong>Atelier Atlas</strong><span>Prototype PFE · Exécution locale</span></div></footer>
+<footer><div class="shell"><strong>Atelier Atlas</strong><span>Prototype PFE · Inférence dans le navigateur</span></div></footer>
 <script>/* ENGINE */</script>
 <script>/* APP */</script>
+<script>/* PHOTOS */</script>
 </body>
 </html>

@@ -58,13 +58,13 @@ function annotated(source,predictions,ocr=false) {
   const c=result.getContext("2d");
   c.drawImage(source,0,0);
   for (const box of predictions) {
-    const color=ocr?"#167452":palette[box.label];
+    const color=ocr?"#167452":palette[box.label%palette.length];
     c.strokeStyle=color;
     c.lineWidth=ocr?1.5:2;
     c.strokeRect(box.x-2,box.y-2,box.w+4,box.h+4);
     if (ocr) continue;
     c.font="bold 15px system-ui";
-    const label=`${objects[box.label]} ${Math.round(box.confidence*100)}%`;
+    const label=`${box.name || objects[box.label]} ${Math.round(box.confidence*100)}%`;
     const size=c.measureText(label).width+12;
     const x=Math.max(0,Math.min(box.x-2,source.width-size));
     const y=Math.max(0,box.y-23);
@@ -140,23 +140,9 @@ async function upload(event,isNote) {
   if (!file) return;
   const loadId=isNote ? ++ticketLoad : ++photoLoad;
   const isCurrent=()=>loadId===(isNote ? ticketLoad : photoLoad);
-  if (file.size>15*1024*1024 || !file.type.startsWith("image/")) {
-    get("status").textContent="Choisis une image de 15 Mo maximum.";
-    return;
-  }
-  const url=URL.createObjectURL(file);
   try {
-    const img=new Image();
-    img.src=url;
-    await img.decode();
+    const image=await readImageFile(file,640,420,isNote);
     if (!isCurrent()) return;
-    const scale=Math.min(1,640/img.naturalWidth,420/img.naturalHeight);
-    const image=canvas(Math.max(1,Math.round(img.naturalWidth*scale)),Math.max(1,Math.round(img.naturalHeight*scale)));
-    const c=image.getContext("2d");
-    if (isNote) {
-      c.fillStyle="#fff"; c.fillRect(0,0,image.width,image.height);
-    }
-    c.drawImage(img,0,0,image.width,image.height);
     if (isNote) {
       currentNote=image;
       drawn=false;
@@ -168,8 +154,30 @@ async function upload(event,isNote) {
       get("scene-source").textContent="Image chargée";
     }
     analyze();
+  } catch (error) {
+    if (isCurrent()) get("status").textContent=error.message;
+  }
+}
+
+async function readImageFile(file,maxWidth,maxHeight,whiteBackground) {
+  if (file.size>15*1024*1024 || !file.type.startsWith("image/")) {
+    throw new Error("Choisis une image de 15 Mo maximum.");
+  }
+  const url=URL.createObjectURL(file);
+  try {
+    const img=new Image();
+    img.src=url;
+    await img.decode();
+    const scale=Math.min(1,maxWidth/img.naturalWidth,maxHeight/img.naturalHeight);
+    const image=canvas(Math.max(1,Math.round(img.naturalWidth*scale)),Math.max(1,Math.round(img.naturalHeight*scale)));
+    const c=image.getContext("2d");
+    if (whiteBackground) {
+      c.fillStyle="#fff"; c.fillRect(0,0,image.width,image.height);
+    }
+    c.drawImage(img,0,0,image.width,image.height);
+    return image;
   } catch {
-    if (isCurrent()) get("status").textContent="Cette image ne peut pas être ouverte dans le navigateur.";
+    throw new Error("Cette image ne peut pas être ouverte. Essaie un fichier JPEG ou PNG.");
   } finally {
     URL.revokeObjectURL(url);
   }

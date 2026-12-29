@@ -4,7 +4,15 @@ Prototype PFE pour le tri des demandes dans un atelier de réparation et de rée
 
 ## Lancer la démo
 
-Ouvrir `atelier-atlas.html` dans Chrome. Le fichier fonctionne hors ligne et contient tout le code nécessaire. Aucun fichier chargé ne quitte le navigateur.
+Ouvrir `atelier-atlas.html` dans Chrome. Le parcours **Mes photos** traite les fichiers dans le navigateur. Prévoir une connexion au premier lancement pour télécharger Transformers.js et les poids du modèle choisi.
+
+1. Pour une photo d’objets, cliquer sur **Choisir une photo**, puis **Détecter les objets**. Les boîtes, catégories et scores s’affichent sur l’image et dans la liste.
+2. Pour un manuscrit, cadrer une seule ligne et cliquer sur **Choisir un manuscrit**, puis **Lire la ligne**. Corriger la transcription au besoin. **Orienter cette demande** utilise le texte corrigé pour proposer une filière et retrouver des demandes proches.
+3. Utiliser des fichiers JPEG ou PNG de 15 Mo maximum. Le détecteur YOLOS-tiny couvre les catégories COCO. TrOCR a été adapté à des lignes manuscrites en anglais. La lecture du français demande une vérification, et celle de la darija reste à évaluer.
+
+## Démo guidée hors ligne
+
+Les modèles légers, les exemples et le benchmark fonctionnent hors ligne.
 
 1. Choisir un dossier pour voir les objets détectés, le numéro lu et la filière proposée.
 2. Essayer **Fixation à réparer**. Le modèle initial signale le distracteur rectangulaire comme une bouilloire. Examiner aussi **Objet à donner**, où une bouilloire peut être manquée avec le modèle initial.
@@ -39,4 +47,6 @@ Les données synthétiques partagent les mêmes familles de silhouettes et de tr
 
 ## Sources et modification
 
-Les références et licences étudiées sont dans [RECHERCHE.md](RECHERCHE.md). Les algorithmes du prototype sont implémentés en JavaScript avec Canvas. La démo ne charge ni bibliothèque ni poids externe. Modifier les fichiers dans `src/`, puis lancer `node build.mjs` pour reconstruire le HTML.
+Les algorithmes de la démo guidée sont implémentés en JavaScript avec Canvas. Les photos personnelles passent par [Transformers.js](https://huggingface.co/docs/transformers.js/index), avec [YOLOS-tiny](https://huggingface.co/Xenova/yolos-tiny) pour la détection et [TrOCR small handwritten](https://huggingface.co/Xenova/trocr-small-handwritten) pour l’OCR. Les résultats du benchmark ci-dessus concernent uniquement les modèles légers entraînés dans la page. Les références et licences étudiées sont dans [RECHERCHE.md](RECHERCHE.md).
+
+Modifier les fichiers dans `src/`, puis lancer `node build.mjs` pour reconstruire le HTML.
