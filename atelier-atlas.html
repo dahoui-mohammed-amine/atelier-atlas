@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<title>Atelier Atlas — Laboratoire ML</title>
+<style>:root{color-scheme:light;--paper:#f3f4ef;--card:#fff;--ink:#162c29;--muted:#4c625c;--line:#d6dfd7;--accent:#00825b;--mint:#bcf3d5;--forest:#163b31;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}button,textarea,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,textarea:focus-visible,label:focus-within,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+.shell{width:min(1190px,calc(100% - 72px));margin-inline:auto}header{border-bottom:1px solid var(--line)}.topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;gap:10px;align-items:center;font-weight:800;text-decoration:none;letter-spacing:-.03em;font-size:20px}.mark{display:grid;place-items:center;background:var(--forest);color:var(--mint);width:34px;height:34px;border-radius:9px;font-size:23px}nav{display:flex;gap:28px;color:var(--muted);font-size:14px;font-weight:650}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding:51px 0 49px}.eyebrow{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.13em;color:#087653}.hero h1{margin:13px 0 18px;font-size:clamp(51px,8vw,107px);letter-spacing:-.064em;line-height:.9;font-weight:780}.hero h1 span{color:#0c9a6d}.hero p{font-size:18px;line-height:1.56;max-width:530px;color:var(--muted);margin:0 0 24px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:12px 17px;min-height:42px;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--forest)}.primary{background:var(--forest);color:#fff}.primary:hover:enabled,a.primary:hover{background:#205041}.secondary{background:transparent;border-color:#aec0b4;color:var(--forest)}.secondary:hover:enabled{background:#e6eee7}.compact{padding-inline:14px}
+.work,.lab,.method{padding:26px 0 50px;border-top:1px solid var(--line);scroll-margin-top:16px}.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:17px;flex-wrap:wrap}h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.049em;line-height:1.02;margin:5px 0 0}.mode{font:650 12px/1.4 ui-monospace,monospace;color:var(--forest);display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#11a371}.work-controls,.lab-controls,.case-buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.work-controls{justify-content:space-between}.case-buttons button{background:transparent;border:1px solid #c5d0c8;border-radius:8px;padding:9px 12px;color:var(--muted);font-weight:650;font-size:13px}.case-buttons button[aria-pressed="true"]{background:#ddede2;border-color:#99bba8;color:#173d30}.status{min-height:20px;color:var(--muted);margin:9px 0 13px;font-size:13px;line-height:1.45}
+.grid{display:grid;grid-template-columns:1.6fr 1fr 1.05fr;gap:13px;align-items:start}.panel{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px}.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:13px}.index{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#e5f3eb;color:#136147;font:750 12px ui-monospace,monospace;flex:none}h3{letter-spacing:-.035em;font-size:18px;margin:0}.scene,.note{overflow:hidden;border-radius:8px}.scene{background:#263b3d;display:grid;place-items:center;min-height:130px}.note{background:#fffbeb;border:1px solid #e9e0bd;min-height:92px;display:grid;place-items:center}.scene canvas,.note canvas{display:block;max-width:100%;height:auto}.note canvas{touch-action:none}.results{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:40px;font-size:13px;color:var(--muted)}.pill{padding:4px 7px;border-radius:5px;background:#eef4ee;font-weight:650;color:var(--forest)}.panel-foot{display:flex;gap:7px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:11px;color:var(--muted);padding-top:9px;border-top:1px solid var(--line)}.file{display:inline-block;position:relative;color:#12694e;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:4px 0;font-size:12px;font-weight:690;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.identification{display:flex;justify-content:space-between;gap:12px;margin:10px 1px 12px}.identification output{font:700 25px/1.3 ui-monospace,monospace}.small{font-size:11px;font-weight:720;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}textarea{margin:6px 0 9px;resize:vertical;background:#f7faf7;border-radius:7px;border:1px solid var(--line);color:var(--ink);width:100%;padding:8px;font-size:13px;min-height:61px}.text-result{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}.text-result output{font-size:12px;font-weight:750;background:#e0f3e7;color:#155b44;padding:4px 7px;border-radius:4px}.neighbors{padding-left:18px;margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.4}.neighbors li+li{margin-top:5px}.neighbors strong{color:var(--forest);white-space:nowrap}
+.lab-desc{font-size:15px;color:var(--muted);max-width:670px;line-height:1.5}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}caption{text-align:left;padding:12px 14px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line)}th,td{padding:11px 14px;border-bottom:1px solid #e8ede8}thead{background:#e8f0e9;font-size:13px}tbody{font-size:14px}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:0}.bench-details{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.bench-details details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}.bench-details summary{cursor:pointer;font-weight:650}.bench-details p{margin:8px 0;line-height:1.5;color:var(--muted)}.bench-details table{font-size:12px}.bench-details table :is(th,td){padding:6px}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:19px}.method p{font-size:14px;line-height:1.5;margin:7px 0;color:var(--muted)}.method p.limits{border-left:3px solid #0c9a6d;padding-left:12px;margin-top:20px;max-width:800px}footer{background:var(--forest);color:#fff;font-size:13px}footer .shell{display:flex;justify-content:space-between;gap:12px;padding-block:19px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.vision{grid-column:1/-1}.scene canvas{max-height:260px;object-fit:contain}}
+@media(max-width:580px){.shell{width:calc(100% - 32px)}.topbar{min-height:57px}.brand{font-size:17px;gap:6px}nav{gap:10px;font-size:11px}.mark{width:26px;height:26px;font-size:17px}.hero{padding:42px 0}.hero h1{font-size:clamp(43px,12vw,65px)}.hero p{font-size:16px}.grid,.method-grid,.bench-details{grid-template-columns:1fr}.vision{grid-column:auto}.work,.lab,.method{padding-bottom:31px}th,td{padding:9px}footer .shell{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.photo-intro{color:var(--muted);font-size:15px;line-height:1.5;max-width:680px;margin:0 0 16px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.photo-grid .panel{padding:17px}.photo-grid .panel-head{margin-bottom:5px}
+.photo-grid .hint{margin:0 0 12px;line-height:1.5}.photo-grid .status:empty{display:none}
+.upload-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.upload-button{position:relative;border:1px dashed #82a492;border-radius:9px;min-height:42px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;color:#14563e}
+.upload-button:hover{background:#edf5ee}.upload-button input{position:absolute;inset:0;cursor:pointer;width:100%;opacity:0}
+.upload-preview{display:grid;place-items:center;overflow:hidden;background:#edf2ec;border-radius:8px;margin:10px 0 12px}
+.upload-preview canvas{display:block;max-width:100%;max-height:330px;object-fit:contain;height:auto}
+.real-objects{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.photo-route{display:block;font-weight:700;color:#136147;font-size:13px;margin-top:8px}
+@media(max-width:640px){.photo-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="shell topbar">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">✳</span> Atelier Atlas</a>
+    <nav aria-label="Navigation"><a href="#photos">Mes photos</a><a href="#atelier">Démo</a><a href="#mesures">Benchmark</a></nav>
+  </div>
+</header>
+<main id="top">
+  <section class="shell hero">
+    <div class="eyebrow">LABORATOIRE ML · PROTOTYPE PFE</div>
+    <h1>Une seconde vie<br>pour les objets<span>.</span></h1>
+    <p>Analyse une demande de réparation ou de don. Détecte les objets, lis le numéro manuscrit et oriente la demande vers le bon atelier.</p>
+    <a class="primary" href="#photos">Importer mes photos <span aria-hidden="true">↘</span></a>
+  </section>
+  <section class="shell work" id="photos">
+    <div class="section-title"><div><div class="eyebrow">ANALYSE DE PHOTOS</div><h2>Mes photos</h2></div></div>
+    <p class="photo-intro">Choisis une photo ou une ligne manuscrite. Une connexion est nécessaire au premier chargement des modèles. L’analyse s’effectue sur cet appareil.</p>
+    <div class="photo-grid">
+      <article class="panel">
+        <div class="panel-head"><h3>Détecter les objets</h3></div>
+        <p class="hint">Prends une photo nette contenant des objets du quotidien. Le détecteur couvre les catégories COCO.</p>
+        <div id="real-photo-preview" class="upload-preview" hidden></div>
+        <div class="upload-actions">
+          <label class="upload-button">Choisir une photo<input id="real-photo" type="file" accept="image/*"></label>
+          <button class="primary compact" id="real-detect" disabled>Détecter les objets</button>
+        </div>
+        <p id="real-photo-status" class="status" role="status"></p>
+        <ul id="real-objects" class="real-objects" aria-label="Objets détectés"></ul>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h3>Lire une ligne manuscrite</h3></div>
+        <p class="hint">Cadre une seule ligne sur fond clair. Vérifie la transcription avant de l’utiliser.</p>
+        <div id="real-note-preview" class="upload-preview" hidden></div>
+        <div class="upload-actions">
+          <label class="upload-button">Choisir un manuscrit<input id="real-note" type="file" accept="image/*"></label>
+          <button class="primary compact" id="real-read" disabled>Lire la ligne</button>
+        </div>
+        <p id="real-note-status" class="status" role="status"></p>
+        <div id="real-transcript-wrap" hidden>
+          <label class="small" for="real-transcript">Transcription modifiable</label>
+          <textarea id="real-transcript" rows="2" maxlength="500"></textarea>
+          <button class="secondary" id="route-transcript">Orienter cette demande</button>
+          <output class="photo-route" id="real-route" aria-live="polite"></output>
+          <ol id="real-neighbors" class="neighbors"></ol>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="shell work" id="atelier">
+    <div class="section-title">
+      <div><div class="eyebrow">EXPÉRIMENTATION · DONNÉES SYNTHÉTIQUES</div><h2>Démo guidée</h2></div>
+      <div class="mode"><span class="dot"></span><span id="model">Initialisation…</span></div>
+    </div>
+    <div class="work-controls">
+      <div id="cases" class="case-buttons" role="group" aria-label="Choisir un dossier"></div>
+      <button id="run" class="primary compact" disabled>Lancer l’analyse <span aria-hidden="true">→</span></button>
+    </div>
+    <div id="status" class="status" role="status">Préparation des modèles locaux…</div>
+    <div class="grid">
+      <article class="panel vision">
+        <div class="panel-head"><span class="index">01</span><h3>Détection d’objets</h3></div>
+        <div id="scene" class="scene" role="img" aria-label="Scène synthétique pour la détection"></div>
+        <div id="detections" class="results" aria-live="polite"></div>
+        <div class="panel-foot"><label class="file">Charger une image <input id="photo" type="file" accept="image/*"></label><span id="scene-source">Scène synthétique</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><span class="index">02</span><h3>OCR manuscrit</h3></div>
+        <div id="note" class="note" role="img" aria-label="Ticket à lire"></div>
+        <div class="identification"><div><div class="small">Numéro lu</div><output id="code" aria-live="polite">—</output></div><div><div class="small">Référence</div><output id="expected">—</output></div></div>
+        <div class="panel-foot"><button class="file" id="draw" type="button">Écrire un numéro</button><label class="file">Charger un ticket <input id="ticket" type="file" accept="image/*"></label></div>
+        <p id="draw-help" class="hint" hidden>Trace trois chiffres séparés, puis lance l’analyse.</p>
+      </article>
+      <article class="panel text-panel">
+        <div class="panel-head"><span class="index">03</span><h3>Orientation &amp; recherche</h3></div>
+        <label class="small" for="description">Description de la demande</label>
+        <textarea id="description" rows="3" maxlength="500"></textarea>
+        <div class="text-result"><span class="small">Orientation proposée</span><output id="route" aria-live="polite">—</output></div>
+        <div class="small">Demandes similaires · cosinus</div>
+        <ol id="neighbors" class="neighbors"></ol>
+      </article>
+    </div>
+  </section>
+
+  <section class="shell lab" id="mesures">
+    <div class="section-title"><div><div class="eyebrow">ÉVALUATION</div><h2>Benchmark des modèles</h2></div>
+      <div class="lab-controls"><button class="secondary" id="tune" disabled>Adapter les modèles</button><button class="primary compact" id="measure" disabled>Mesurer les modèles</button></div>
+    </div>
+    <p class="lab-desc">L’adaptation reprend les poids de la version initiale et poursuit l’entraînement sur des exemples présentant davantage de variations. Le jeu d’évaluation reste fixe.</p>
+    <div class="lab-controls"><button class="secondary" id="use-base" disabled>Utiliser la version initiale</button><button class="secondary" id="use-tuned" disabled>Utiliser la version adaptée</button></div>
+    <p id="bench-status" class="status" role="status">Lance la mesure après avoir adapté les modèles.</p>
+    <div class="table-wrap" aria-live="polite">
+      <table>
+        <caption id="sizes">42 scènes · 60 tickets · 9 descriptions de test</caption>
+        <thead><tr><th scope="col">Métrique</th><th scope="col">Initial</th><th scope="col">Adapté</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+    </div>
+    <div id="details" class="bench-details"></div>
+  </section>
+
+  <section class="shell method" id="methode">
+    <div class="eyebrow">MÉTHODE &amp; LIMITES</div><h2>Du signal à la décision</h2>
+    <div class="method-grid">
+      <div><h3>Vision</h3><p>Les composantes colorées proposent des boîtes. Un classifieur de silhouettes apprend à distinguer une lampe, un casque, une bouilloire et les distracteurs.</p></div>
+      <div><h3>OCR</h3><p>Le moteur isole des chiffres sombres et apprend à reconnaître leur forme. Les tickets de mesure sont générés à partir de tracés simulés.</p></div>
+      <div><h3>NLP</h3><p>Un classifieur propose une filière. Des vecteurs lexicaux de mots et trigrammes permettent de rechercher les demandes proches par similarité cosinus.</p></div>
+    </div>
+    <p class="limits">Le benchmark concerne les modèles légers de la démo guidée. Le parcours photo utilise YOLOS-tiny et TrOCR avec des poids préentraînés. TrOCR lit une ligne et a été entraîné sur de l’écriture anglaise. Le français et la darija restent à évaluer.</p>
+  </section>
+</main>
+<footer><div class="shell"><strong>Atelier Atlas</strong><span>Prototype PFE · Inférence dans le navigateur</span></div></footer>
+<script>"use strict";
+
+const objects = ["Lampe", "Casque", "Bouilloire", "Autre"];
+const routes = ["Électrique", "Mécanique", "Réemploi"];
+const palette = ["#4fe1aa", "#f8bd73", "#9fb9ff", "#fa95af"];
+const examples = [
+  ["Le câble est coupé, l’appareil ne démarre plus.", 0],
+  ["Le bouton marche arrêt fait des étincelles.", 0],
+  ["La batterie ne tient plus la charge.", 0],
+  ["Le fil d’alimentation chauffe quand je le branche.", 0],
+  ["Le boîtier est fendu et la vis tourne dans le vide.", 1],
+  ["La charnière coince et le couvercle reste ouvert.", 1],
+  ["Une pièce est cassée, la poignée bouge.", 1],
+  ["Le support est tordu et le pied est desserré.", 1],
+  ["L’appareil fonctionne, je souhaite le donner.", 2],
+  ["Don pour une seconde vie, matériel en bon état.", 2],
+  ["Objet encore utilisable à redistribuer.", 2],
+  ["À réemployer, fonctionne parfaitement.", 2],
+];
+const local = [
+  ["Plus aucun témoin lumineux après branchement.", 0],
+  ["Le connecteur d’alimentation a pris du jeu, plus de courant.", 0],
+  ["Boîtier fissuré après une chute, fixation à remplacer.", 1],
+  ["Le pied se déboîte, une attache est rompue.", 1],
+  ["À récupérer pour le réutiliser dans un autre foyer.", 2],
+  ["En état de marche, proposé à la collecte solidaire.", 2],
+];
+const holdout = [
+  ["Ne s’allume plus quand je branche la prise.", 0],
+  ["Le voyant clignote et la charge ne se lance pas.", 0],
+  ["Après la mise sous tension, le fusible saute.", 0],
+  ["Le capot s’est décroché, clip brisé.", 1],
+  ["La fixation de la poignée ne tient plus.", 1],
+  ["La vis du support est sortie après le choc.", 1],
+  ["À donner, la lampe est toujours utilisable.", 2],
+  ["Bon état pour la collecte du quartier.", 2],
+  ["Fonctionne encore, je voudrais le redistribuer.", 2],
+];
+const cases = [
+  {name:"Appareil en panne", classes:[0,2], code:"481", text:"Le voyant reste éteint et le câble d’alimentation chauffe.", seed:4312},
+  {name:"Fixation à réparer", classes:[1,0,3], code:"726", text:"La poignée est desserrée, le boîtier est fissuré.", seed:9111},
+  {name:"Objet à donner", classes:[2,1], code:"053", text:"En bon état, je souhaite donner ces objets pour une seconde vie.", seed:8372},
+];
+
+function rng(seed) {
+  return () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+function canvas(width, height) {
+  return Object.assign(document.createElement("canvas"), {width, height});
+}
+
+function shape(c, type) {
+  c.beginPath();
+  if (type === 0) {
+    c.moveTo(-19,-4); c.lineTo(-12,-23); c.lineTo(12,-23); c.lineTo(19,-4);
+    c.lineTo(3,-4); c.lineTo(3,18); c.lineTo(14,18); c.lineTo(14,23);
+    c.lineTo(-14,23); c.lineTo(-14,18); c.lineTo(-3,18); c.lineTo(-3,-4); c.closePath();
+  } else if (type === 1) {
+    c.moveTo(-24,11); c.quadraticCurveTo(-25,-23,0,-23); c.quadraticCurveTo(25,-23,24,11);
+    c.lineTo(22,20); c.lineTo(12,20); c.lineTo(12,3); c.lineTo(17,3);
+    c.quadraticCurveTo(15,-16,0,-16); c.quadraticCurveTo(-15,-16,-17,3);
+    c.lineTo(-12,3); c.lineTo(-12,20); c.lineTo(-22,20); c.closePath();
+  } else if (type === 2) {
+    c.moveTo(-27,-13); c.lineTo(-12,-9); c.lineTo(-9,-17); c.lineTo(-3,-17);
+    c.lineTo(-3,-22); c.lineTo(8,-22); c.lineTo(8,-17); c.lineTo(14,-16);
+    c.bezierCurveTo(33,-19,35,10,19,14); c.lineTo(16,22); c.lineTo(-11,22);
+    c.quadraticCurveTo(-17,21,-16,9); c.lineTo(-27,-13); c.closePath();
+    c.moveTo(19,-10); c.quadraticCurveTo(28,-9,25,3); c.lineTo(20,7); c.closePath();
+  } else {
+    c.roundRect(-21,-14,42,28,6);
+  }
+}
+
+function componentList(mask, width, height, minArea) {
+  const queue = new Int32Array(mask.length);
+  const seen = new Uint8Array(mask.length);
+  const result = [];
+  for (let index = 0; index < mask.length; index++) {
+    if (!mask[index] || seen[index]) continue;
+    let tail = 1, head = 0, x0 = width, x1 = -1, y0 = height, y1 = -1;
+    queue[0] = index;
+    seen[index] = 1;
+    while (head < tail) {
+      const point = queue[head++];
+      const x = point % width;
+      const y = Math.floor(point / width);
+      x0 = Math.min(x0,x); x1 = Math.max(x1,x);
+      y0 = Math.min(y0,y); y1 = Math.max(y1,y);
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const next = point + dy * width + dx;
+          if (x+dx >= 0 && x+dx < width && y+dy >= 0 && y+dy < height && mask[next] && !seen[next]) {
+            queue[tail++] = next;
+            seen[next] = 1;
+          }
+        }
+      }
+    }
+    if (tail >= minArea) result.push({x:x0,y:y0,w:x1-x0+1,h:y1-y0+1});
+  }
+  return result;
+}
+
+function rasterFeatures(mask, width, box, digits = false) {
+  const size = digits ? 12 : 9;
+  const output = new Float64Array(size * size + 1);
+  const counts = new Uint16Array(size * size);
+  for (let y = 0; y < box.h; y++) {
+    for (let x = 0; x < box.w; x++) {
+      const cell = Math.floor(y * size / box.h) * size + Math.floor(x * size / box.w);
+      output[cell] += mask[(box.y+y)*width+box.x+x];
+      counts[cell]++;
+    }
+  }
+  for (let i = 0; i < counts.length; i++) output[i] /= counts[i] || 1;
+  output[counts.length] = Math.min(2, box.w / box.h) / 2;
+  return output;
+}
+
+function scene(seed, types, domain = true, stress = false) {
+  const random = rng(seed);
+  const image = canvas(640, 320);
+  const c = image.getContext("2d");
+  c.fillStyle = "#263b3d";
+  c.fillRect(0,0,640,320);
+  c.strokeStyle = "#324749";
+  for (let y = 0; y <= 320; y += 32) {
+    c.beginPath(); c.moveTo(0,y); c.lineTo(640,y); c.stroke();
+  }
+  for (let i = 0; i < 150; i++) {
+    const grey = 48 + random() * 30;
+    c.fillStyle = `rgb(${grey} ${grey+5} ${grey+5})`;
+    c.fillRect(random()*640,random()*320,1+random()*4,1+random()*2);
+  }
+  const swatches = ["#f47f58","#f3bb57","#66c9ef","#a3e065","#ce9cf0"];
+  const truth = types.map((label,i) => {
+    const object = canvas(164,164);
+    const p = object.getContext("2d");
+    p.translate(82,82);
+    p.rotate((random()-.5) * (domain ? 1.04 : .15));
+    const scale = 1.65 + random()*.58;
+    p.scale(scale, scale * (.87+random()*.24));
+    p.fillStyle = swatches[Math.floor(random()*swatches.length)];
+    shape(p,label);
+    p.fill("evenodd");
+    p.clip("evenodd");
+    p.strokeStyle = "rgba(24,28,32,.19)";
+    p.lineWidth = 1.4;
+    for (let j = -45; j < 50; j += 5) {
+      p.beginPath(); p.moveTo(j,-30); p.lineTo(j+30,30); p.stroke();
+    }
+    const pixels = p.getImageData(0,0,164,164).data;
+    const alpha = Uint8Array.from({length:164*164},(_,j)=>+(pixels[j*4+3]>110));
+    const bounds = componentList(alpha,164,164,12).sort((a,b)=>b.w*b.h-a.w*a.h)[0];
+    const x = Math.round(640*(i+.5)/types.length-82+(random()-.5)*30);
+    const y = Math.round(70 + random()*27 + (i%2)*23);
+    c.drawImage(object,x,y);
+    return {...bounds,x:x+bounds.x,y:y+bounds.y,label};
+  });
+  if (stress) {
+    const target=truth[Math.floor(random()*truth.length)];
+    c.fillStyle="#405052";
+    c.fillRect(target.x-4,target.y+target.h*.38,target.w+8,7+random()*12);
+    c.fillStyle=swatches[Math.floor(random()*swatches.length)];
+    c.fillRect(14+random()*520,254+random()*30,24,9+random()*8);
+  }
+  return {image,truth};
+}
+
+function proposals(image) {
+  const {width,height} = image;
+  const pixels = image.getContext("2d").getImageData(0,0,width,height).data;
+  const mask = Uint8Array.from({length:width*height},(_,i)=>{
+    const a = i*4;
+    return +(pixels[a+3] > 100 && Math.max(pixels[a],pixels[a+1],pixels[a+2]) -
+      Math.min(pixels[a],pixels[a+1],pixels[a+2]) > 44);
+  });
+  return componentList(mask,width,height,Math.max(30, width*height*.001))
+    .map(box=>({...box, features:rasterFeatures(mask,width,box)}));
+}
+
+const glyphs = [
+  [[[9,2],[5,1],[2,5],[1,12],[3,18],[7,20],[11,17],[12,10],[11,4],[9,2]]],
+  [[[3,6],[8,2],[8,20]],[[4,20],[12,20]]],
+  [[[2,5],[5,2],[10,2],[12,5],[11,9],[3,17],[2,20],[12,20]]],
+  [[[2,3],[7,1],[11,3],[11,7],[7,10],[11,12],[12,16],[10,19],[5,20],[2,18]]],
+  [[[9,1],[2,12],[1,14],[13,14]],[[9,1],[9,20]]],
+  [[[12,2],[3,2],[2,10],[7,9],[11,11],[12,16],[10,19],[5,20],[2,18]]],
+  [[[11,2],[7,2],[4,5],[2,12],[2,17],[5,20],[9,20],[12,16],[10,12],[6,11],[2,13]]],
+  [[[1,2],[12,2],[8,8],[5,15],[4,20]],[[3,10],[10,10]]],
+  [[[7,10],[3,7],[3,3],[7,1],[11,3],[11,6],[7,10],[3,13],[2,17],[5,20],[10,20],[12,17],[11,13],[7,10]]],
+  [[[11,10],[7,12],[3,11],[2,7],[4,3],[8,1],[11,3],[12,7],[11,14],[7,19],[3,20]]],
+];
+
+function handwritten(seed, value, domain = true) {
+  const r = rng(seed);
+  const image = canvas(value.length*68+26,94);
+  const c = image.getContext("2d");
+  c.fillStyle = "#fffbeb";
+  c.fillRect(0,0,image.width,94);
+  if (domain) {
+    c.strokeStyle = "#dedccd";
+    for (const y of [22,46,70]) {
+      c.beginPath(); c.moveTo(0,y); c.lineTo(image.width,y); c.stroke();
+    }
+  }
+  [...value].forEach((digit,i)=>{
+    c.save();
+    c.translate(23+i*68+(r()-.5)*8,17+(r()-.5)*10);
+    c.rotate((r()-.5)*(domain?.54:.10));
+    c.transform(1,0,domain ? (r()-.5)*.45 : 0,1,0,0);
+    c.scale(2.4+r()*.54,2.55+r()*.28);
+    c.lineWidth = 1 + r()*(domain?1.1:.35);
+    c.strokeStyle = "#263947";
+    c.lineCap="round"; c.lineJoin="round";
+    for (const stroke of glyphs[Number(digit)]) {
+      const points = stroke.map(([x,y])=>[x+(r()-.5)*(domain?2.6:.55),y+(r()-.5)*(domain?2.6:.55)]);
+      c.beginPath();
+      c.moveTo(...points[0]);
+      for (let j=1;j<points.length-1;j++) {
+        c.quadraticCurveTo(...points[j],(points[j][0]+points[j+1][0])/2,(points[j][1]+points[j+1][1])/2);
+      }
+      c.lineTo(...points.at(-1));
+      c.stroke();
+    }
+    c.restore();
+  });
+  return image;
+}
+
+function glyphRegions(image) {
+  const {width,height} = image;
+  const pixels = image.getContext("2d").getImageData(0,0,width,height).data;
+  const mask = Uint8Array.from({length:width*height},(_,i)=>{
+    const a = i*4;
+    return +(pixels[a+3]>100 && (pixels[a]*.21+pixels[a+1]*.72+pixels[a+2]*.07)<132);
+  });
+  const parts = componentList(mask,width,height,Math.max(6,Math.round(width*height*.0003)));
+  const groups = [];
+  for (const part of parts.sort((a,b)=>a.x-b.x)) {
+    const prior=groups.at(-1);
+    if (prior && part.x < prior.x+prior.w) {
+      const right=Math.max(prior.x+prior.w,part.x+part.w);
+      const bottom=Math.max(prior.y+prior.h,part.y+part.h);
+      prior.y=Math.min(prior.y,part.y);
+      prior.w=right-prior.x;
+      prior.h=bottom-prior.y;
+    } else groups.push(part);
+  }
+  return groups.filter(box=>box.h>=height*.15)
+    .map(box=>({...box,features:rasterFeatures(mask,width,box,true)}));
+}
+
+function softmax(weights, features) {
+  const scores = weights.map(row=>{
+    let score=row[features.length];
+    for (let i=0;i<features.length;i++) score+=row[i]*features[i];
+    return score;
+  });
+  const max=Math.max(...scores);
+  const exp=scores.map(score=>Math.exp(score-max));
+  const total=exp.reduce((a,b)=>a+b,0);
+  return exp.map(value=>value/total);
+}
+
+function fit(samples, size, epochs, rate, seed, start) {
+  const random=rng(seed);
+  const width=samples[0][0].length+1;
+  const weights=start ? start.map(row=>row.slice()) :
+    Array.from({length:size},()=>new Float64Array(width));
+  const order=samples.slice();
+  for (let e=0;e<epochs;e++) {
+    for (let i=order.length-1;i>0;i--) {
+      const j=Math.floor(random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    for (const [features, label] of order) {
+      const p=softmax(weights,features);
+      for (let k=0;k<size;k++) {
+        const step=rate*((k===label?1:0)-p[k]);
+        for (let i=0;i<features.length;i++) weights[k][i]+=step*features[i];
+        weights[k][features.length]+=step;
+      }
+    }
+  }
+  return weights;
+}
+
+function classify(weights, features) {
+  const scores=softmax(weights,features);
+  const confidence=Math.max(...scores);
+  return {label:scores.indexOf(confidence),confidence};
+}
+
+function embed(text) {
+  const clean=text.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"");
+  const tokens=clean.match(/[a-z]+/g) || [];
+  const stop=new Set("a au aux de des du en et est fait je la le les l me ne pas plus pour que qui se un une".split(" "));
+  const output=new Float64Array(384);
+  function add(value,weight) {
+    let hash=2166136261;
+    for (const letter of value) hash=Math.imul(hash^letter.charCodeAt(0),16777619)>>>0;
+    output[hash%output.length]+=weight*(hash & 512 ? -1 : 1);
+  }
+  for (const word of tokens.filter(word=>word.length>2&&!stop.has(word))) {
+    add(word,2.25);
+    for (let i=0;i<=word.length-3;i++) add(word.slice(i,i+3),.55);
+  }
+  const norm=Math.hypot(...output) || 1;
+  return output.map(value=>value/norm);
+}
+
+function iou(a,b) {
+  const w=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x));
+  const h=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+  return w*h/(a.w*a.h+b.w*b.h-w*h);
+}
+
+function visionSamples(start,count,domain) {
+  return Array.from({length:count},(_,i)=>{
+    const types=[(i+0)%4,(i+1)%4,(i+3)%4];
+    const {image,truth}=scene(start+i,types,domain);
+    return proposals(image).flatMap(region=>{
+      const match=truth.find(box=>iou(box,region)>.75);
+      return match ? [[region.features,match.label]] : [];
+    });
+  }).flat();
+}
+
+function digitSamples(start,perDigit,domain) {
+  return glyphs.flatMap((_,digit)=>Array.from({length:perDigit},(_,i)=>{
+    const item=glyphRegions(handwritten(start+digit*119+i*11,String(digit),domain));
+    return item.length===1 ? [[item[0].features,digit]] : [];
+  }).flat());
+}
+
+function initialModels() {
+  const vision=visionSamples(100,36,false);
+  const digits=digitSamples(2000,14,false);
+  return {
+    vision:fit(vision,4,14,.060,4),
+    digits:fit(digits,10,18,.052,5),
+    text:fit(examples.map(([s,k])=>[embed(s),k]),3,75,.22,6),
+    count:[vision.length,digits.length,examples.length],
+  };
+}
+
+function tuneModels(base) {
+  const vision=visionSamples(4000,52,true);
+  const digits=digitSamples(7000,26,true);
+  return {
+    vision:fit(vision,4,13,.033,9,base.vision),
+    digits:fit(digits,10,13,.027,10,base.digits),
+    text:fit(local.map(([s,k])=>[embed(s),k]),3,38,.10,11,base.text),
+    count:[vision.length,digits.length,local.length],
+  };
+}
+
+function predictVision(model, regions) {
+  return regions.map(({features,...box})=>({...box,...classify(model.vision,features)}))
+    .filter(box=>box.label<3);
+}
+
+function predictDigits(model, regions) {
+  return regions.map(({features,...box})=>({...box,...classify(model.digits,features)}));
+}
+
+function retrieve(text) {
+  const vector=embed(text);
+  return [...examples,...local].map(([item,label])=>{
+    const other=embed(item);
+    return {item,label,score:vector.reduce((sum,value,i)=>sum+value*other[i],0)};
+  }).sort((a,b)=>b.score-a.score).slice(0,3);
+}
+
+function distance(a,b) {
+  let row=Array.from({length:b.length+1},(_,i)=>i);
+  for (let i=1;i<=a.length;i++) {
+    const next=[i];
+    for (let j=1;j<=b.length;j++) next[j]=Math.min(row[j]+1,next[j-1]+1,row[j-1]+Number(a[i-1]!==b[j-1]));
+    row=next;
+  }
+  return row[b.length];
+}
+
+function averagePrecision(data, label) {
+  const truthCount=data.reduce((sum,item)=>sum+item.truth.filter(box=>box.label===label).length,0);
+  const ranked=data.flatMap((item,index)=>item.predictions
+    .filter(box=>box.label===label).map(box=>({...box,index})))
+    .sort((a,b)=>b.confidence-a.confidence);
+  const matched=new Set();
+  let tp=0, precisionSum=0;
+  ranked.forEach((box,i)=>{
+    let best=.5, key;
+    data[box.index].truth.forEach((target,j)=>{
+      const id=`${box.index}-${j}`;
+      const overlap=iou(box,target);
+      if (target.label===label && !matched.has(id) && overlap>=best) {
+        best=overlap;
+        key=id;
+      }
+    });
+    if (key!==undefined) {
+      matched.add(key);
+      tp++;
+      precisionSum+=tp/(i+1);
+    }
+  });
+  return precisionSum/truthCount;
+}
+
+function benchmark(base,adapted) {
+  const images=Array.from({length:42},(_,i)=>{
+    const random=rng(20591+i*137);
+    const types=[Math.floor(random()*3),Math.floor(random()*4)];
+    if (i%3===0) types.push(Math.floor(random()*4));
+    return scene(36000+i*191,types,true,i%3===0);
+  });
+  const notes=Array.from({length:60},(_,i)=>{
+    const code=String(Math.floor(rng(65000+i*673)()*1000)).padStart(3,"0");
+    return {code,image:handwritten(40000+i*181,code)};
+  });
+  const measure=model=>{
+    const begin=performance.now();
+    const detections=images.map(({image,truth})=>({truth,predictions:predictVision(model,proposals(image))}));
+    const visionMs=(performance.now()-begin)/images.length;
+    const ap=[0,1,2].map(label=>averagePrecision(detections,label));
+    const ocrStart=performance.now();
+    const readings=notes.map(({code,image})=>[code,predictDigits(model,glyphRegions(image)).map(item=>item.label).join("")]);
+    const ocrMs=(performance.now()-ocrStart)/notes.length;
+    const cm=Array.from({length:3},()=>[0,0,0]);
+    const textStart=performance.now();
+    for (const [value,label] of holdout) cm[label][classify(model.text,embed(value)).label]++;
+    const textMs=(performance.now()-textStart)/holdout.length;
+    const f1=cm.map((row,i)=>{
+      const total=row.reduce((a,b)=>a+b,0)+cm.reduce((sum,other)=>sum+other[i],0);
+      return total ? 2*row[i]/total : 0;
+    });
+    return {
+      map:ap.reduce((a,b)=>a+b,0)/ap.length,ap,visionMs,ocrMs,textMs,cm,
+      cer:readings.reduce((n,[code,pred])=>n+distance(code,pred),0)/(notes.length*3),
+      exact:readings.filter(([code,pred])=>code===pred).length/notes.length,
+      f1:f1.reduce((a,b)=>a+b,0)/f1.length,
+      mistakes:readings.filter(([code,pred])=>code!==pred).slice(0,4),
+      hit1:holdout.filter(([value,k])=>retrieve(value)[0].label===k).length/holdout.length,
+    };
+  };
+  return {base:measure(base),adapted:measure(adapted),sizes:[images.length,notes.length,holdout.length]};
+}
+</script>
+<script>"use strict";
+
+const get = id=>document.getElementById(id);
+const number = new Intl.NumberFormat("fr-FR",{style:"percent",maximumFractionDigits:1});
+const pct = value=>number.format(value);
+const rows = [
+  ["Détection · mAP@0,50", item=>pct(item.map)],
+  ["OCR · taux d’erreur caractère ↓", item=>pct(item.cer)],
+  ["OCR · tickets lus exactement", item=>pct(item.exact)],
+  ["Classification · macro-F1", item=>pct(item.f1)],
+  ["Recherche · catégorie pertinente au rang 1", item=>pct(item.hit1)],
+  ["Latence moyenne par image", item=>ms(item.visionMs)],
+  ["Latence moyenne par ticket", item=>ms(item.ocrMs)],
+  ["Latence moyenne par classification", item=>ms(item.textMs)],
+];
+
+function ms(value) {
+  return `${value.toLocaleString("fr-FR",{maximumFractionDigits:2})} ms`;
+}
+
+let base, adapted, active, currentScene, currentNote, currentCase, drawn;
+let ticketLoad=0, photoLoad=0, busy=false;
+
+function make(tag,text,className) {
+  const element=document.createElement(tag);
+  if (text!==undefined) element.textContent=text;
+  if (className) element.className=className;
+  return element;
+}
+
+cases.forEach(({name},index)=>{
+  const button=make("button",name);
+  button.type="button";
+  button.addEventListener("click",()=>selectCase(index));
+  get("cases").append(button);
+});
+
+function selectCase(index) {
+  photoLoad++;
+  ticketLoad++;
+  currentCase=cases[index];
+  currentScene=scene(currentCase.seed,currentCase.classes);
+  currentNote=handwritten(currentCase.seed+25,currentCase.code);
+  drawn=false;
+  get("draw-help").hidden=true;
+  get("photo").value="";
+  get("ticket").value="";
+  get("draw").textContent="Écrire un numéro";
+  get("scene-source").textContent="Scène synthétique";
+  get("description").value=currentCase.text;
+  get("expected").textContent=currentCase.code;
+  [...get("cases").children].forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
+  if (active) analyze();
+}
+
+function annotated(source,predictions,ocr=false) {
+  const result=canvas(source.width,source.height);
+  const c=result.getContext("2d");
+  c.drawImage(source,0,0);
+  for (const box of predictions) {
+    const color=ocr?"#167452":palette[box.label%palette.length];
+    c.strokeStyle=color;
+    c.lineWidth=ocr?1.5:2;
+    c.strokeRect(box.x-2,box.y-2,box.w+4,box.h+4);
+    if (ocr) continue;
+    c.font="bold 15px system-ui";
+    const label=`${box.name || objects[box.label]} ${Math.round(box.confidence*100)}%`;
+    const size=c.measureText(label).width+12;
+    const x=Math.max(0,Math.min(box.x-2,source.width-size));
+    const y=Math.max(0,box.y-23);
+    c.fillStyle=color;
+    c.fillRect(x,y,size,21);
+    c.fillStyle="#17312a";
+    c.fillText(label,x+6,y+15);
+  }
+  return result;
+}
+
+function analyze() {
+  if (!active) return;
+  const begin=performance.now();
+  const vision=predictVision(active,proposals(currentScene.image));
+  const digits=predictDigits(active,glyphRegions(currentNote));
+  get("scene").replaceChildren(annotated(currentScene.image,vision));
+  get("scene").setAttribute("aria-label",vision.length ? vision.map(box=>objects[box.label]).join(", ") : "Aucun objet reconnu");
+  get("detections").replaceChildren(...(vision.length ? vision.map(box=>make("span",objects[box.label],"pill")) : [make("span","Aucun objet reconnu")]));
+  if (!drawn) get("note").replaceChildren(annotated(currentNote,digits,true));
+  get("code").textContent=digits.map(item=>item.label).join("") || "—";
+  const value=get("description").value.trim();
+  const vector=embed(value);
+  const result=vector.some(Boolean) ? classify(active.text,vector) : null;
+  get("route").textContent=result ? `${routes[result.label]} · ${pct(result.confidence)}` : "—";
+  get("neighbors").replaceChildren(...(result ? retrieve(value).map(({item,score})=>{
+    const li=make("li",item+" ");
+    li.append(make("strong",score.toFixed(2).replace(".",",")));
+    return li;
+  }) : []));
+  get("status").textContent=`Analyse locale terminée en ${ms(performance.now()-begin)}.`;
+}
+
+function writeTicket() {
+  ticketLoad++;
+  drawn=true;
+  currentNote=canvas(275,98);
+  currentNote.setAttribute("aria-label","Zone d’écriture, trace des chiffres avec la souris ou le doigt");
+  const c=currentNote.getContext("2d");
+  c.fillStyle="#fffbeb"; c.fillRect(0,0,275,98);
+  c.strokeStyle="#253949";
+  c.lineWidth=4;
+  c.lineCap="round";
+  c.lineJoin="round";
+  let pointer=null;
+  function point(event) {
+    const bounds=currentNote.getBoundingClientRect();
+    return [(event.clientX-bounds.left)*currentNote.width/bounds.width,(event.clientY-bounds.top)*currentNote.height/bounds.height];
+  }
+  currentNote.addEventListener("pointerdown",event=>{
+    if (pointer!==null) return;
+    pointer=event.pointerId;
+    currentNote.setPointerCapture(pointer);
+    c.beginPath(); c.moveTo(...point(event));
+  });
+  currentNote.addEventListener("pointermove",event=>{
+    if (event.pointerId!==pointer) return;
+    const xy=point(event);
+    c.lineTo(...xy); c.stroke(); c.beginPath(); c.moveTo(...xy);
+  });
+  for (const name of ["pointerup","pointercancel","lostpointercapture"]) {
+    currentNote.addEventListener(name,event=>{if(event.pointerId===pointer) pointer=null;});
+  }
+  get("note").replaceChildren(currentNote);
+  get("expected").textContent="—";
+  get("code").textContent="—";
+  get("draw").textContent="Effacer le tracé";
+  get("draw-help").hidden=false;
+}
+
+async function upload(event,isNote) {
+  const file=event.target.files[0];
+  if (!file) return;
+  const loadId=isNote ? ++ticketLoad : ++photoLoad;
+  const isCurrent=()=>loadId===(isNote ? ticketLoad : photoLoad);
+  try {
+    const image=await readImageFile(file,640,420,isNote);
+    if (!isCurrent()) return;
+    if (isNote) {
+      currentNote=image;
+      drawn=false;
+      get("draw").textContent="Écrire un numéro";
+      get("draw-help").hidden=true;
+      get("expected").textContent="—";
+    } else {
+      currentScene={image};
+      get("scene-source").textContent="Image chargée";
+    }
+    analyze();
+  } catch (error) {
+    if (isCurrent()) get("status").textContent=error.message;
+  }
+}
+
+async function readImageFile(file,maxWidth,maxHeight,whiteBackground) {
+  if (file.size>15*1024*1024 || !file.type.startsWith("image/")) {
+    throw new Error("Choisis une image de 15 Mo maximum.");
+  }
+  const url=URL.createObjectURL(file);
+  try {
+    const img=new Image();
+    img.src=url;
+    await img.decode();
+    const scale=Math.min(1,maxWidth/img.naturalWidth,maxHeight/img.naturalHeight);
+    const image=canvas(Math.max(1,Math.round(img.naturalWidth*scale)),Math.max(1,Math.round(img.naturalHeight*scale)));
+    const c=image.getContext("2d");
+    if (whiteBackground) {
+      c.fillStyle="#fff"; c.fillRect(0,0,image.width,image.height);
+    }
+    c.drawImage(img,0,0,image.width,image.height);
+    return image;
+  } catch {
+    throw new Error("Cette image ne peut pas être ouverte. Essaie un fichier JPEG ou PNG.");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function renderBenchmark(result) {
+  get("metrics").replaceChildren(...rows.map(([label,format])=>{
+    const row=make("tr");
+    const title=make("th",label);
+    title.scope="row";
+    row.append(title,...[result.base,result.adapted].map(item=>make("td",format(item))));
+    return row;
+  }));
+  get("details").replaceChildren(...[["Initial",result.base],["Adapté",result.adapted]].map(([name,item])=>{
+    const detail=make("details");
+    detail.append(make("summary",`Détails · ${name}`));
+    detail.append(make("p",item.ap.map((score,i)=>objects[i]+" "+pct(score)).join(" · ")));
+    const matrix=make("table");
+    matrix.append(make("caption","Matrice de confusion · lignes réelles, colonnes prédites"));
+    const head=make("thead");
+    const header=make("tr");
+    for (const value of ["Catégorie",...routes]) {
+      const th=make("th",value);
+      th.scope="col";
+      header.append(th);
+    }
+    head.append(header);
+    const body=make("tbody");
+    item.cm.forEach((values,i)=>{
+      const row=make("tr");
+      const th=make("th",routes[i]);
+      th.scope="row";
+      row.append(th,...values.map(value=>make("td",value)));
+      body.append(row);
+    });
+    matrix.append(head,body);
+    detail.append(matrix,make("p",item.mistakes.length ?
+      "Exemples OCR, attendu → lu · "+item.mistakes.map(([a,b])=>a+" → "+(b||"∅")).join(" · ") :
+      "Tous les tickets de ce jeu ont été lus exactement."));
+    return detail;
+  }));
+}
+
+function controls() {
+  get("run").disabled=!base || busy;
+  get("tune").disabled=!base || !!adapted || busy;
+  get("measure").disabled=!adapted || busy;
+  get("use-base").disabled=!base || active===base || busy;
+  get("use-tuned").disabled=!adapted || active===adapted || busy;
+}
+
+function use(model) {
+  active=model;
+  get("model").textContent=model===base ? "Modèle initial" : "Modèle adapté";
+  controls();
+  analyze();
+}
+
+function perform(message,work) {
+  if (busy) return;
+  busy=true;
+  controls();
+  get("bench-status").textContent=message;
+  setTimeout(()=>{
+    try {
+      work();
+    } catch(error) {
+      get("bench-status").textContent="Le calcul a échoué. Réessaie après avoir rechargé la page.";
+      console.error(error);
+    } finally {
+      busy=false;
+      controls();
+    }
+  },35);
+}
+
+get("draw").addEventListener("click",writeTicket);
+get("run").addEventListener("click",analyze);
+get("photo").addEventListener("change",event=>upload(event,false));
+get("ticket").addEventListener("change",event=>upload(event,true));
+get("use-base").addEventListener("click",()=>use(base));
+get("use-tuned").addEventListener("click",()=>use(adapted));
+get("tune").addEventListener("click",()=>perform("Adaptation sur les variations locales…",()=>{
+  adapted=tuneModels(base);
+  use(adapted);
+  get("bench-status").textContent=`Adaptation terminée · ${adapted.count[0]} objets, ${adapted.count[1]} chiffres et ${adapted.count[2]} textes.`;
+}));
+get("measure").addEventListener("click",()=>perform("Évaluation des deux versions…",()=>{
+  renderBenchmark(benchmark(base,adapted));
+  get("bench-status").textContent="Mesure terminée. Les latences dépendent du navigateur et de la machine.";
+}));
+
+get("metrics").replaceChildren(...rows.map(([label])=>{
+  const row=make("tr");
+  const th=make("th",label);
+  th.scope="row";
+  row.append(th,make("td","—"),make("td","—"));
+  return row;
+}));
+
+selectCase(0);
+setTimeout(()=>{
+  try {
+    base=initialModels();
+    use(base);
+  } catch(error) {
+    get("status").textContent="Le navigateur n’a pas pu initialiser les modèles.";
+    console.error(error);
+  }
+},30);
+</script>
+<script>"use strict";
+
+const transformersUrl="https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1";
+const runtimeModels=new Map();
+let runtime;
+
+async function loadRuntimeModel(task,id,progress) {
+  if (!runtime) {
+    runtime=import(transformersUrl).then(module=>{
+      module.env.allowLocalModels=false;
+      module.env.backends.onnx.wasm.numThreads=1;
+      return module;
+    }).catch(error=>{
+      runtime=undefined;
+      throw error;
+    });
+  }
+  const {pipeline,RawImage}=await runtime;
+  if (!runtimeModels.has(id)) {
+    const model=pipeline(task,id,{
+      device:"wasm",dtype:"q8",progress_callback:progress,
+    }).catch(error=>{
+      runtimeModels.delete(id);
+      throw error;
+    });
+    runtimeModels.set(id,model);
+  }
+  return {runner:await runtimeModels.get(id),RawImage};
+}
+
+function photoWorkflow({type,button,task,model,loading,run,clear}) {
+  const input=get("real-"+type);
+  const preview=get("real-"+type+"-preview");
+  const status=get("real-"+type+"-status");
+  const submit=get(button);
+  let selected;
+  let revision=0;
+  let running=false;
+
+  function updateButton() {
+    submit.disabled=!selected || running;
+  }
+
+  input.addEventListener("change",async ()=>{
+    const file=input.files[0];
+    if (!file) return;
+    const version=++revision;
+    selected=undefined;
+    preview.replaceChildren();
+    preview.hidden=true;
+    clear();
+    updateButton();
+    status.textContent="Ouverture de l’image…";
+    try {
+      const image=await readImageFile(file,1280,1280,true);
+      if (revision!==version) return;
+      selected=image;
+      preview.replaceChildren(image);
+      preview.hidden=false;
+      status.textContent="Image prête.";
+    } catch (error) {
+      if (revision===version) status.textContent=error.message;
+    } finally {
+      updateButton();
+    }
+  });
+
+  submit.addEventListener("click",async ()=>{
+    if (!selected || running) return;
+    const version=revision;
+    const image=selected;
+    const tell=message=>{if (version===revision) status.textContent=message;};
+    running=true;
+    updateButton();
+    clear();
+    preview.replaceChildren(image);
+    tell(loading);
+    try {
+      const {runner,RawImage}=await loadRuntimeModel(task,model,data=>{
+        if (data.status==="progress" && data.file?.endsWith(".onnx") && Number.isFinite(data.progress)) {
+          tell(`${loading} ${Math.round(data.progress)} % du fichier de poids.`);
+        }
+      });
+      if (version!==revision) return;
+      tell("Analyse de l’image…");
+      const result=await run(runner,RawImage.fromCanvas(image));
+      if (version!==revision) return;
+      tell(result.message);
+      result.render(preview,image);
+    } catch (error) {
+      tell("Analyse impossible. Vérifie la connexion, puis réessaie dans Chrome.");
+      console.error(error);
+    } finally {
+      running=false;
+      updateButton();
+    }
+  });
+}
+
+photoWorkflow({
+  type:"photo",button:"real-detect",task:"object-detection",model:"Xenova/yolos-tiny",
+  loading:"Chargement du détecteur YOLOS…",
+  clear:()=>get("real-objects").replaceChildren(),
+  async run(runner,image) {
+    const detected=await runner(image,{threshold:.5,percentage:false});
+    const candidates=detected.map(({score,label,box},index)=>({
+      x:box.xmin,y:box.ymin,w:box.xmax-box.xmin,h:box.ymax-box.ymin,
+      label:index,name:label,confidence:score,
+    })).sort((a,b)=>b.confidence-a.confidence);
+    const boxes=[];
+    for (const candidate of candidates) {
+      const overlap=boxes.some(box=>box.name===candidate.name && iou(box,candidate)>.5);
+      if (!overlap) boxes.push(candidate);
+    }
+    return {
+      message:boxes.length ? `${boxes.length} objet(s) détecté(s) · YOLOS-tiny.` : "Aucun objet reconnu au seuil de 50 %.",
+      render(preview,source) {
+        preview.replaceChildren(annotated(source,boxes));
+        get("real-objects").replaceChildren(...boxes.map(box=>make("li",`${box.name} · ${pct(box.confidence)}`,"pill")));
+      },
+    };
+  },
+});
+
+photoWorkflow({
+  type:"note",button:"real-read",task:"image-to-text",model:"Xenova/trocr-small-handwritten",
+  loading:"Chargement de TrOCR (plus de 40 Mo)…",
+  clear() {
+    get("real-transcript-wrap").hidden=true;
+    get("real-transcript").value="";
+    clearPhotoRoute();
+  },
+  async run(runner,image) {
+    const result=await runner(image,{max_new_tokens:48});
+    const transcript=result[0]?.generated_text?.trim() || "";
+    return {
+      message:transcript ? "Ligne transcrite · TrOCR." : "Aucun texte lu. Essaie un cadrage plus serré.",
+      render() {
+        get("real-transcript").value=transcript;
+        get("real-transcript-wrap").hidden=!transcript;
+      },
+    };
+  },
+});
+
+function clearPhotoRoute() {
+  get("real-route").textContent="";
+  get("real-neighbors").replaceChildren();
+}
+
+get("real-transcript").addEventListener("input",clearPhotoRoute);
+get("route-transcript").addEventListener("click",()=>{
+  const text=get("real-transcript").value.trim();
+  const vector=embed(text);
+  if (!active || !vector.some(Boolean)) {
+    get("real-route").textContent="Ajoute une description de la demande pour proposer une filière.";
+    return;
+  }
+  const suggested=classify(active.text,vector);
+  get("real-route").textContent=`Orientation proposée · ${routes[suggested.label]} · ${pct(suggested.confidence)}`;
+  get("real-neighbors").replaceChildren(...retrieve(text).map(({item,score})=>{
+    const row=make("li",item+" ");
+    row.append(make("strong",score.toFixed(2).replace(".",",")));
+    return row;
+  }));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Recherche open source · Atlas ML
+
+Atlas ML explore l'accueil dans un atelier de réparation et de réemploi. Une image permet de repérer les objets déposés. Le texte d'une fiche permet d'orienter le dossier et de retrouver des interventions proches. L'évaluation porte sur des exemples fictifs créés pour la démo.
+
+## Projets étudiés
+
+| Projet et licence du code | Idée reprise ou piste évaluée |
+| --- | --- |
+| [OpenCV 4.x · Apache 2.0](https://github.com/opencv/opencv/blob/4.x/LICENSE) | Les composantes connexes d'une image binaire fournissent la position et les dimensions de chaque région. C'est une référence CPU simple pour proposer des boîtes et mesurer le coût de l'étape de localisation. Des objets qui se touchent peuvent fusionner dans le masque. [Fonctions de traitement d'image](https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html) |
+| [TorchVision · BSD 3 clauses](https://github.com/pytorch/vision/blob/main/LICENSE) | Le tutoriel montre comment remplacer une tête préentraînée pour apprendre de nouvelles classes à partir de boîtes annotées. Cette méthode fournit une piste pour comparer un détecteur adapté à une référence par segmentation, à annotations et test fixés. [Tutoriel de fine-tuning](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) |
+| [Tesseract · Apache 2.0](https://github.com/tesseract-ocr/tesseract) | Le moteur OCR donne une référence pour le texte imprimé. Comparer l'image brute au seuillage ou au redressement permet de tester l'effet du prétraitement. La documentation signale une efficacité faible sur l'écriture manuscrite. [Prétraitement](https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html) · [Limites sur le manuscrit](https://github.com/tesseract-ocr/tessdoc/blob/main/FAQ.md#can-i-use-tesseract-for-handwriting-recognition) |
+| [Microsoft TrOCR dans UniLM](https://github.com/microsoft/unilm/tree/master/trocr) · [code MIT](https://github.com/microsoft/unilm/blob/master/LICENSE) | La variante `trocr-small-handwritten`, affinée sur IAM, attend une image contenant une seule ligne. Elle donne une référence spécialisée pour tester la lecture manuscrite avec segmentation par ligne et évaluation séparée par langue. La licence du code UniLM et les conditions du poids et du corpus se vérifient séparément avant redistribution. [Fiche du modèle](https://huggingface.co/microsoft/trocr-small-handwritten) |
+| [scikit-learn · BSD 3 clauses](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING) | Les n-grammes de caractères TF-IDF fournissent une référence lexicale pour la classification du texte bruité. Les mêmes vecteurs peuvent servir à comparer des dossiers par similarité cosinus. [Vectorisation TF-IDF](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html) · [Similarité cosinus](https://scikit-learn.org/stable/modules/metrics.html#cosine-similarity) |
+| [Sentence Transformers · Apache 2.0](https://github.com/huggingface/sentence-transformers/blob/main/LICENSE) | Les embeddings denses permettent de tester si le classement retrouve des fiches formulées avec un vocabulaire différent. Le modèle de paraphrase MiniLM multilingue est un candidat à comparer à TF-IDF avec les mêmes requêtes et jugements de pertinence. Les performances en darija restent à mesurer. [Recherche sémantique](https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/semantic-search/README.md) · [Fiche et licence du poids](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) |
+
+## Protocole proposé
+
+- **Détection.** Associer chaque boîte prédite à une boîte de référence de la même classe, à partir d'un seuil d'IoU fixé. Compter les objets manqués et surnuméraires, puis relever le temps par image. Examiner séparément les cas de chevauchement et de fond chargé.
+- **OCR.** Transcrire les lignes de test indépendamment, puis comparer le taux d'erreur caractère (CER) par moteur et prétraitement. Mesurer séparément l'imprimé, les glyphes synthétiques et les vrais manuscrits si des exemples partageables sont disponibles.
+- **Classification et recherche.** Mesurer le macro-F1 pour l'orientation et le rappel dans les premiers résultats pour les similitudes. Donner au moins un exemple d'erreur, en comparant l'orientation calculée depuis le texte OCR à celle calculée depuis la transcription de référence.
+- **Adaptation.** Si un modèle est affiné, comparer ses versions avant et après sur le même test, avec les mêmes métriques. Garder les variantes d'une scène ou d'une fiche dans la même partition. Ajuster les transformations et les paramètres sur l'entraînement et la validation. [Guide scikit-learn sur les fuites de données](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)
+
+Le benchmark sur données synthétiques mesure le comportement des pipelines sur les cas définis par la démo. Les résultats doivent être requalifiés avec des photos et des fiches représentatives avant toute extrapolation terrain.
+
+## Modèles du parcours photo
+
+- YOLOS-tiny, sous licence Apache 2.0, fournit des boîtes et des catégories COCO sur les photos importées. Les poids ONNX sont chargés au premier usage. [Fiche du modèle](https://huggingface.co/Xenova/yolos-tiny)
+- TrOCR small handwritten, sous licence MIT sur le dépôt de poids ONNX, transcrit une ligne manuscrite. Le modèle source indique un entraînement sur IAM, un corpus de manuscrits en anglais. [Poids ONNX](https://huggingface.co/Xenova/trocr-small-handwritten) · [Modèle source et données d’entraînement](https://huggingface.co/microsoft/trocr-small-handwritten)
